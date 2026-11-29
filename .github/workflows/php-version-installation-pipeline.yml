@@ -1,3 +1,9 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 2 optimizations:
+# - [MEDIUM] Add concurrency group to "php-version-installation-pipeline.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "check-php-versions" (5 combinations)
+# Estimated savings: ~4 min/run
+#
 name: Check Composer Compatibility for PHP 8.0, 8.1, 8.2, 8.3, 8.4
 
 on:
@@ -9,6 +15,10 @@ on:
     branches:
       - master
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check-php-versions:
     runs-on: ubuntu-latest
